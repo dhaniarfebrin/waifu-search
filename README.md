@@ -1,97 +1,126 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🌸 Waifu Search App
 
-# Getting Started
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=for-the-badge&logo=react-query&logoColor=white)
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+Aplikasi mobile berbasis **React Native CLI** untuk mencari, menelusuri, dan melihat gambar Waifu secara *infinite scroll*. Aplikasi ini mengonsumsi [API publik dari waifu.im](https://api.waifu.im) dan didesain dengan antarmuka *Dark Theme* yang estetis bergaya Pinterest (Masonry Layout).
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## ✨ Fitur Utama
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- 🧱 **Masonry Layout (Pinterest Style):** Grid gambar dinamis yang menyesuaikan proporsi/dimensi gambar asli tanpa menyisakan ruang kosong yang kaku (ditenagai oleh `@shopify/flash-list` v2).
+- ♾️ **Infinite Scrolling:** Eksplorasi ribuan gambar tanpa henti dengan performa tingkat tinggi pada list.
+- 🎨 **Skeleton Loading Pintar:** Saat memuat gambar, komponen akan menampilkan *placeholder* berdasarkan `dominantColor` (Warna dominan) dari API, menghasilkan transisi visual yang sangat mulus.
+- 🔍 **Filter Lanjutan:**
+  - **Rating Konten:** Pisahkan gambar yang aman (SFW) dan sensitif (NSFW).
+  - **Orientasi:** Cari spesifik gambar *Portrait*, *Landscape*, atau *Semua*.
+  - **Urutkan:** Urutkan berdasarkan *Acak*, *Favorit*, atau *Terbaru*.
+- 🖼️ **Detail Screen:** Tampilan gambar dalam ukuran penuh lengkap dengan *metadata* (Tag/Badge, Tanggal Upload, Sumber Asli, Dimensi Gambar).
+- ⚡ **Kinerja Optimal:** Penggunaan `react-native-fast-image` untuk *caching* gambar agresif dan TanStack Query untuk manajemen *state* API (termasuk penanganan *rate limit*).
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
+## 🛠️ Tech Stack & Library
+
+Proyek ini dibangun di atas arsitektur terbaru React Native (**New Architecture Enabled**):
+
+- **Framework:** React Native CLI (v0.86)
+- **Bahasa:** TypeScript
+- **Data Fetching:** `@tanstack/react-query` + `axios`
+- **Routing & Navigasi:** `@react-navigation/native` & `@react-navigation/native-stack`
+- **List Rendering:** `@shopify/flash-list`
+- **Image Rendering:** `react-native-fast-image`
+- **Styling:** `nativewind` (TailwindCSS v3) + `react-native-reanimated` (Untuk interop styling CSS Nativewind v4).
+
+---
+
+## 📂 Struktur Proyek
+
+```text
+src/
+├── api/
+│   └── axiosClient.ts         # Konfigurasi Axios & interseptor (Handling 429/403)
+├── components/
+│   ├── FilterModal.tsx        # Bottom sheet modal untuk memilih filter pencarian
+│   └── ImageCard.tsx          # Kartu rendering individual untuk gambar masonry
+├── hooks/
+│   └── useWaifuImages.ts      # Kustom TanStack useInfiniteQuery hook
+├── screens/
+│   ├── DetailScreen.tsx       # Tampilan detail layar penuh (Metadata & Tags)
+│   └── HomeScreen.tsx         # Layar utama (Header, Grid FlashList, Pemanggilan Hook)
+└── types/
+    └── waifu.ts               # Type Definitions / Interface API
+App.tsx                        # Root Navigation & QueryClient Provider
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🚀 Instalasi & Persiapan
 
-### Android
+### 1. Prasyarat Sistem
+Pastikan Anda sudah menyiapkan environment React Native di mesin Anda:
+- Node.js (v18+)
+- CocoaPods & Ruby (Untuk iOS)
+- Android Studio / Xcode
+- [Dokumentasi Lengkap Setup Environment React Native](https://reactnative.dev/docs/set-up-your-environment)
 
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+### 2. Kloning Proyek
+```bash
+git clone <url-repositori-ini>
+cd waifu-search
 ```
 
-### iOS
+### 3. Install Dependensi (Node Modules)
+```bash
+npm install
+```
+> *Catatan:* Jika ada peringatan kompatibilitas *peer dependencies* (karena RN versi baru), disarankan menggunakan flag `--legacy-peer-deps`.
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+### 4. Install Dependensi iOS (Pods)
+```bash
+cd ios
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
 bundle exec pod install
+cd ..
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
 
-```sh
-# Using npm
+## 📱 Menjalankan Aplikasi
+
+### Memulai Metro Bundler
+Sebelum menjalankan aplikasi ke perangkat, mulai server Metro:
+```bash
+npm start
+```
+
+### Menjalankan di iOS
+Jalankan perintah ini di tab terminal baru:
+```bash
 npm run ios
+```
+*Untuk menjalankan di perangkat fisik iPhone (via USB):*
+1. Buka `ios/WaifuSearch.xcworkspace` di Xcode.
+2. Ke tab **Signing & Capabilities** pada target WaifuSearch, pilih *Personal Team* Anda (Apple ID).
+3. Sambungkan iPhone, pilih perangkat Anda di menu kiri atas Xcode, lalu klik tombol **Play (Build)**. 
+4. Di iPhone, percayai *developer* melalui pengaturan `Settings > General > VPN & Device Management`.
 
-# OR using Yarn
-yarn ios
+### Menjalankan di Android
+Pastikan emulator berjalan atau perangkat Android tersambung, lalu jalankan:
+```bash
+npm run android
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 📝 Catatan Tambahan (API)
+Aplikasi ini diizinkan untuk digunakan berkat keberadaan **API Publik Waifu.im**. 
+Dokumentasi API lengkap bisa dilihat di: [docs.waifu.im](https://docs.waifu.im/)
 
-## Step 3: Modify your app
+*Terdapat interceptor di dalam aplikasi yang akan memunculkan alert secara native apabila API merespons dengan status `429` (Too Many Requests / Rate Limit).*
 
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
+*Dibuat dengan ❤️ untuk eksplorasi estetika dan performa React Native.*
